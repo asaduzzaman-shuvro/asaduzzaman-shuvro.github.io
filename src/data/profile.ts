@@ -1,7 +1,7 @@
 // Single source of truth for personal info.
 
 const since = 2014;
-const norwaySince = 2017; // SPENN, then DN Media Group from 2021 — both via Cefalo
+const norwaySince = 2017; // SPENN, then DN Media Group from Aug 2020 — both via Cefalo
 // Computed at build time, so "12 years" doesn't go stale.
 const years = new Date().getFullYear() - since;
 
@@ -192,6 +192,8 @@ export const experience = [
     apps: shippedApps.map((app) => app.name),
   },
   {
+    // Joined DN Aug 2020 as Software Engineer, promoted to Senior Jan 2021. Years only: the
+    // Senior title from 2021 (the user's choice, 2026-11-09); the 2020 months at DN are left out.
     period: '2021 - 2025',
     role: 'Senior Software Engineer',
     company: 'DN Media Group · consultant via Cefalo',
@@ -205,7 +207,7 @@ export const experience = [
     apps: [],
   },
   {
-    period: '2017 - 2021',
+    period: '2017 - 2020',
     role: 'Software Engineer',
     company: 'SPENN · consultant via Cefalo',
     bullets: [
@@ -218,7 +220,7 @@ export const experience = [
   {
     period: '2016 - 2017',
     role: 'Software Engineer',
-    company: 'GagaGugu Ltd',
+    company: 'Bashundhara Group',
     bullets: [
       'Built a social app with real-time audio/video calls (WebRTC), UDP-based messaging, a timeline feed, and contact sync.',
       'Shipped a Share Extension for cross-app sharing, and designed the timeline feed (posts and reactions).',
@@ -248,7 +250,7 @@ export const education = {
 export const interests = ['Gardening', 'Watching cricket', 'Cycling'] as const;
 
 export const languages = [
-  { name: 'English', level: 'Advanced (C1)' },
+  { name: 'English', level: 'Proficient (C2)' },
   { name: 'Bengali', level: 'Native (C2)' },
 ] as const;
 
