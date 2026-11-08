@@ -64,8 +64,10 @@ export const profile = {
   email: 'asaduzzaman.duet@gmail.com',
   linkedin: 'https://www.linkedin.com/in/asaduzzamanshuvro/',
   github: 'https://github.com/asaduzzaman-shuvro',
-  // CV lives in /public — a redacted copy of the resume (no phone/address).
-  cv: '/cv.pdf',
+  // CV lives in /public — a redacted copy of the resume (no phone/address). null hides the
+  // "Download CV" buttons (Hero, About): off since 2026-11-09 while CVs are tailored per
+  // application. Set back to '/cv.pdf' to show them again.
+  cv: null as string | null,
 } as const;
 
 // Search-engine ownership tokens (the `content` of each verification meta tag). Empty = tag

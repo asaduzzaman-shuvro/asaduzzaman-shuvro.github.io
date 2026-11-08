@@ -19,13 +19,15 @@ import { profile, hero } from '../data/profile';
       >
         See the work <span aria-hidden="true">→</span>
       </a>
-      <a
-        href={profile.cv}
-        download
-        class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent-600 hover:text-accent-600"
-      >
-        Download CV <span aria-hidden="true">↓</span>
-      </a>
+      {profile.cv && (
+        <a
+          href={profile.cv}
+          download
+          class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent-600 hover:text-accent-600"
+        >
+          Download CV <span aria-hidden="true">↓</span>
+        </a>
+      )}
     </div>
 
     <p class="mt-8 flex max-w-2xl items-start gap-3 text-sm leading-relaxed text-muted">

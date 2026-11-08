@@ -47,13 +47,15 @@ import portrait from '../assets/portrait.jpg';
         </div>
       </dl>
 
-      <a
-        href={profile.cv}
-        download
-        class="mt-8 inline-flex items-center gap-2 border border-line-strong px-5 py-3 font-mono text-xs tracking-wider text-fg uppercase transition-colors hover:border-lime hover:text-lime"
-      >
-        <span aria-hidden="true">▸</span> Download CV
-      </a>
+      {profile.cv && (
+        <a
+          href={profile.cv}
+          download
+          class="mt-8 inline-flex items-center gap-2 border border-line-strong px-5 py-3 font-mono text-xs tracking-wider text-fg uppercase transition-colors hover:border-lime hover:text-lime"
+        >
+          <span aria-hidden="true">▸</span> Download CV
+        </a>
+      )}
     </div>
   </div>
 </section>
