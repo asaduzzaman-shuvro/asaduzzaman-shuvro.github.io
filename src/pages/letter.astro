@@ -30,7 +30,8 @@ const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'lo
 const years = new Date().getFullYear() - profile.since;
 const teamSize = experience[0].bullets.join(' ').match(/\((\d+) engineers\)/)?.[1] ?? 'five';
 
-const paragraphs = [
+// A per-application `body` replaces the default paragraphs below.
+const paragraphs = letter.body ?? [
   `I’m writing to apply for the ${letter.role} role at ${letter.company}. ${letter.opening}`.trim(),
 
   `I’m an iOS engineer with ${years} years in Swift, SwiftUI and UIKit, currently a Staff Software Engineer consulting for DN Media Group via Cefalo. I lead the team behind DN Media Group’s news apps (DN, TradeWinds, Upstream and more) while staying hands-on in the code and driving architecture decisions across iOS and backend. DN is Norway’s leading business daily: 290K downloads, 200K+ weekly readers, 99.3% crash-free. The modularization I introduced cut the team’s release time by 60%.`,
