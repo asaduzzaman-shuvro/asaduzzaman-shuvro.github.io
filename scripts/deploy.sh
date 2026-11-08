@@ -15,6 +15,8 @@ bash scripts/render-assets.sh
 echo "▶ Building…"
 npm run build
 touch dist/.nojekyll
+# The CV is unpublished while CVs are tailored per application (2026-11-09); SHIP_CV=1 ships it.
+[ "${SHIP_CV:-}" = 1 ] || rm -f dist/cv.pdf
 
 WT=$(mktemp -d)
 echo "▶ Publishing dist → gh-pages…"

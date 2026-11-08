@@ -147,6 +147,13 @@ not the PDF. Keep heading letter-spacing tight on that page — wide tracking ma
 extractors (and ATS parsers) split words into letters. It deliberately has no phone or
 address. The paper styles it shares with `/letter` live in `src/styles/paper.css`.
 
+**The CV is unpublished since 2026-11-09** (CVs are tailored per application instead):
+`profile.cv` is `null`, which hides the "Download CV" buttons in Hero and About; `/cv/` is
+`noindex` and out of the sitemap but stays in the build as the print source; `npm run zip` and
+`npm run deploy` leave `cv.pdf` out of `dist/`, and the cPanel `.htaccess` answers 410 Gone for
+`/cv.pdf`. To publish again: set `profile.cv` to `'/cv.pdf'`, restore the canonical link in
+`cv.astro`, drop `/cv/` from the sitemap filter, and run the deploy with `SHIP_CV=1`.
+
 **Per-application CVs come from the `build-cv` skill in `.claude/skills/build-cv/` (decided
 2026-11-07, replacing an earlier plan to build them in an external kit).** It takes a posting,
 spawns `cv-researcher` (web research), `cv-gap-reviewer` (compares `profile.ts` with the ad

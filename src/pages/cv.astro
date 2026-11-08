@@ -43,7 +43,10 @@ const title = `${profile.name} - CV`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={profile.summary} />
-    <link rel="canonical" href={new URL('/cv/', site)} />
+    <!-- Unpublished while CVs are tailored per application (2026-11-09): the page stays in the
+         build as the print source, out of search. To publish again, swap this for
+         <link rel="canonical" href={new URL('/cv/', site)} /> and remove /cv/ from the sitemap filter. -->
+    <meta name="robots" content="noindex, nofollow" />
   </head>
   <body>
     <nav class="toolbar" aria-label="CV actions">
