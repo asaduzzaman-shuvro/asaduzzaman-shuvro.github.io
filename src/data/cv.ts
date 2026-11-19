@@ -60,7 +60,7 @@ export interface CvInput {
   bullets?: Record<string, string[]>;
   /** The whole Skills section, rows in order. Unset: the `statements` groups from profile.ts. */
   skills?: CvSkillRow[];
-  /** How many Selected work items to print; 0 hides the section. Unset: 4, the two-page norm. */
+  /** How many Selected work items to print; 0 hides the section. Unset: 0, the two-page norm. */
   projectCount?: number;
   /**
    * Leave the site address out of the header, for an application whose CV says things the
@@ -103,13 +103,23 @@ export const levelNote = (cv: CvInput) => (cv.headline ? cv.levelNote : '');
 export const cvSummary = (cv: CvInput) =>
   cv.summary ?? [profile.summaryLead, levelNote(cv), profile.summaryBody].filter(Boolean).join(' ');
 
-/** A job's bullets: the override for its period, else the profile.ts bullets. */
-export const cvBullets = (cv: CvInput, job: { period: string; bullets: readonly string[] }) =>
-  cv.bullets?.[job.period] ?? job.bullets;
+// The site shows every bullet; the printed default keeps two pages by giving the jobs before the
+// current client (the third job down and older) their first two bullets only.
+const RECENT_JOBS = 2;
+const EARLIER_JOB_BULLETS = 2;
 
-/** The Skills rows: the override in its order, else the site's skill groups. */
+/** A job's bullets: the override for its period, else the profile.ts bullets (earlier jobs capped). */
+export const cvBullets = (cv: CvInput, job: { period: string; bullets: readonly string[] }, index = 0) =>
+  cv.bullets?.[job.period] ?? (index >= RECENT_JOBS ? job.bullets.slice(0, EARLIER_JOB_BULLETS) : job.bullets);
+
+// The printed default lists the technical groups only: leadership and the AI tooling each have
+// an experience bullet, and the four groups together push the page count to three.
+const CV_SKILL_AREAS = ['Mobile', 'Backend & web'];
+
+/** The Skills rows: the override in its order, else the site's technical skill groups. */
 export const cvSkills = (cv: CvInput): CvSkillRow[] =>
-  cv.skills ?? statements.map((s) => ({ area: s.area, skills: [...s.skills] }));
+  cv.skills ??
+  statements.filter((s) => CV_SKILL_AREAS.includes(s.area)).map((s) => ({ area: s.area, skills: [...s.skills] }));
 
-/** How many Selected work items to print. */
-export const cvProjectCount = (cv: CvInput) => cv.projectCount ?? 4;
+/** How many Selected work items to print. The default is 0 since the experience bullets grew (2026-11-19): with them, Selected work no longer fits two pages. */
+export const cvProjectCount = (cv: CvInput) => cv.projectCount ?? 0;

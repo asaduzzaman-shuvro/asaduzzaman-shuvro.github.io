@@ -36,8 +36,10 @@ There is no test suite. The quality gate is the production build plus Lighthouse
   collections via the glob loader:
   - `projects/` — case studies, sorted by `order` alone via `sortProjects()` in
     `src/data/projects.ts` (home grid and CV), so iOS work leads; the first card is
-    featured. The CV shows only the top 4 (`CV_PROJECTS` in `cv.astro`) so it stays at two
-    pages, the Norwegian norm. `type` (`professional` | `open-source`) is only a label.
+    featured. The printed CV stays at two pages, the Norwegian norm, by trimming in `cv.ts`:
+    no Selected work by default (`projectCount` in `cv.local.json` brings it back), the jobs
+    before the current client keep their first two bullets, and Skills lists the technical
+    groups only. The site itself shows everything. `type` (`professional` | `open-source`) is only a label.
     `links` is an object with optional `github`/`appstore`/`live` URLs. `cover` and `gallery`
     are `{ src, alt }` images relative to the entry (`./<slug>/feed.png`), optimized by
     `astro:assets`.

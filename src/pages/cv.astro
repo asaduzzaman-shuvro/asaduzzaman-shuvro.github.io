@@ -14,8 +14,8 @@ import { loadCvInput, cvHeadline, locationLine, cvSummary, cvBullets, cvSkills, 
 // values from the gitignored cv.local.json only under CV_LOCAL=1 (`npm run apply`).
 const cv = loadCvInput();
 
-// Two pages is the norm for a Norwegian CV; cap Selected work so the PDF never spills to three.
-// A tailored copy can lower the cap (or hide the section with 0) through cv.local.json.
+// Two pages is the norm for a Norwegian CV. Selected work is off by default since the experience
+// bullets grew; a tailored copy can bring it back with `projectCount` in cv.local.json.
 const CV_PROJECTS = cvProjectCount(cv);
 const projects = sortProjects(
   await getCollection('projects', ({ data }) => import.meta.env.PROD ? !data.draft : true)
@@ -72,7 +72,7 @@ const title = `${profile.name} - CV`;
       <section>
         <h2>Experience</h2>
         {
-          experience.map((job) => (
+          experience.map((job, index) => (
             <article class="job">
               <div class="job-head">
                 <h3>
@@ -82,7 +82,7 @@ const title = `${profile.name} - CV`;
                 <p class="period">{job.period}</p>
               </div>
               <ul class="bullets">
-                {cvBullets(cv, job).map((b) => <li>{b}</li>)}
+                {cvBullets(cv, job, index).map((b) => <li>{b}</li>)}
               </ul>
               {job.apps.length > 0 && <p class="apps">Apps: {job.apps.join(', ')}</p>}
             </article>
