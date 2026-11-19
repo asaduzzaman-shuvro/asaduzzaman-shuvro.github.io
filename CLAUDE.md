@@ -18,6 +18,7 @@ npm run cv       # render /cv → public/cv.pdf and /og → public/og.png (headl
 npm run og       # same script as `cv` — both assets come from one build
 npm run apply    # render the application pair, /cv + /letter, to ~/Downloads (never into public/; see below)
 npm run letter   # same script as `apply`
+PORTFOLIO=1 npm run apply -- <dir>   # the pair plus /portfolio → "… - Portfolio.pdf" (never into public/)
 npm run banner   # render /banner → ~/Downloads/linkedin-banner.png (1584×396 LinkedIn banner; never into public/)
 ```
 
@@ -171,7 +172,7 @@ letter without the site CV for that case.
 
 **A tailored CV is rendered the same way, never into `public/`.** `src/data/cv.ts` reads
 `src/data/cv.local.json` (gitignored: `headline`, `destination`, `permit`, `availableFrom`, and
-per-application `summary`, `bullets` keyed by job period, `skills` rows, `projectCount`) only
+per-application `summary`, `bullets` keyed by job period, `skills` rows, `projectCount`, `hideSite`) only
 under `CV_LOCAL=1`; otherwise `/cv` prints the defaults — the real title and the location with
 **no relocation line** (removed at the user's request on 2026-11-07) — which is what `npm run cv`
 deploys. The header has no GitHub link (closed-source work; TripSplit keeps its repo link in
@@ -192,6 +193,21 @@ reads the same `cv.local.json` values as the CV so the pair agrees. `npm run app
 (`scripts/render-application.sh`, also `npm run letter`) builds with `LETTER=1 CV_LOCAL=1`,
 prints both PDFs to `~/Downloads` (or `npm run apply -- <dir>`), then rebuilds plain so `dist/`
 is clean. Body paragraphs carry `[TODO …]` markers for facts still to be filled in.
+
+**The portfolio PDF is generated the same way, and never deployed.** Some application forms ask
+for a portfolio as an extra document. `src/pages/portfolio.astro` is a two-page print page: the
+App Store shelf with icons, the numbers strip, `portfolioHighlights` from `profile.ts` (engineering
+work by theme; it restates the experience bullets, so add nothing there the bullets do not say),
+and the case studies from the projects collection, starting on page two. It returns an empty 204
+unless `PORTFOLIO=1` (the same gate as `/letter`) and is filtered from the sitemap.
+`PORTFOLIO=1 npm run apply -- <dir>` prints it next to the CV and the letter; its header reads
+`cv.local.json`, so the three documents agree. The script unsets `PORTFOLIO` for its final plain
+build, because unlike `LETTER` the variable comes in from the caller's environment. Em dashes in
+case-study text are printed as colons on this page only.
+
+**`hideSite` in `cv.local.json`** leaves the site address out of the CV, letter and portfolio
+headers, for an application whose documents say things the public site does not yet say. The
+public CV never reads that file, so it always prints the site.
 
 Work history lives in `experience` in `profile.ts` (years only; month-level dates live on the
 resume and LinkedIn, aligned to the resume on 2026-10-28). **Lead with the client, not the
