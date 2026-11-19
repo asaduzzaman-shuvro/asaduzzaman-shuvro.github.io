@@ -150,7 +150,7 @@ export const statements = [
     headline: 'Mobile in front.',
     blurb:
       'Native iOS apps from architecture to App Store — feeds that scroll without a hitch, crash-free rates that hold, and security built in from day one.',
-    skills: ['Swift', 'Swift 6', 'SwiftUI', 'UIKit', 'Liquid Glass (iOS 26)', 'Combine', 'Swift Concurrency', 'Observation', 'SwiftData', 'Objective-C', 'MVVM', 'MVVM-C', 'Clean Architecture', 'Modularization', 'Server-driven UI', 'Swift Package Manager', 'XCFramework', 'WKWebView', 'Web-to-native bridge', 'XCTest', 'XCUITest', 'Accessibility', 'PDFKit', 'SSL pinning', 'Encryption', 'OWASP Mobile Top 10', 'Push notifications', 'WebRTC', 'Fastlane', 'CI/CD', 'Crashlytics'],
+    skills: ['Swift', 'Swift 6', 'SwiftUI', 'UIKit', 'Liquid Glass (iOS 26)', 'Combine', 'Swift Concurrency', 'Observation', 'SwiftData', 'Objective-C', 'MVVM', 'MVVM-C', 'Clean Architecture', 'Modularization', 'Server-driven UI', 'Swift Package Manager', 'CocoaPods', 'Carthage', 'XCFramework', 'Dynamic and static frameworks', 'WKWebView', 'Web-to-native bridge', 'Google Mobile Ads SDK', 'JW Player', 'Event and impression tracking', 'Instruments', 'XCTest', 'XCUITest', 'Accessibility', 'PDFKit', 'SSL pinning', 'Encryption', 'OWASP Mobile Top 10', 'Push notifications', 'WebRTC', 'Fastlane', 'CI/CD', 'Crashlytics'],
   },
   {
     area: 'Backend & web',
@@ -185,6 +185,9 @@ export const experience = [
     // reads the first two bullets. Leadership is one bullet; the Braze connector is in Selected work.
     bullets: [
       'Built and maintain the web-to-native bridge across all eight apps: web content posts navigation, sign-in, paywall and sharing events, native owns navigation, auth and device capabilities, and one shared contract lets each side ship independently.',
+      'Designed and built the in-house tracking library, a shared Swift package in all eight apps: it records screen views, user actions, and content and ad impressions, and queues events to send in batches with retries on a poor connection.',
+      'Designed three of the four internal iOS libraries that ship in all eight apps (authentication, app utilities and analytics) and contributed to the fourth (rendering); each is a Swift package with its own tests.',
+      'Profile and fix performance with Instruments (Time Profiler, Allocations, Leaks, Hangs) and the Memory Graph Debugger: memory leaks, main-thread hangs and scroll hitches, with out-of-memory crashes brought to almost zero.',
       'Migrated the shared networking, feed and auth modules to Swift 6 strict concurrency with async/await and actors, clearing data-race warnings across all eight apps.',
       'Build and ship SwiftUI features with product and design from discovery to release: sign-in and authentication flows, an in-app PDF reader, and the iOS 26 Liquid Glass adoption across the app family.',
       'Own the testing standard: unit tests for view models and networking, integration tests across the modular packages, and XCUITest flows for sign-in and critical paths, all run on every PR in GitHub Actions.',
@@ -204,6 +207,8 @@ export const experience = [
       'Built the server-driven UI layer used across all eight: the server defines screen composition, content and actions, the client renders from a shared component library with a fallback for unknown types, so editors change layouts without an App Store release.',
       'Introduced modularization with clear module ownership and dependency injection, cutting release time by 60% and letting five engineers ship in parallel, with Fastlane releases on GitHub Actions and Azure DevOps.',
       'Spearheaded the DN news app (290K downloads, 200K+ weekly active users, 99.3% crash-free) and engineered its feed for smooth scrolling under heavy image load with prefetching, image caching and cell reuse.',
+      'Integrated Google Ad Manager into all eight apps with the Google Mobile Ads SDK: banner ads, video ads, full-screen interstitials, and native ads in the feed, built as native views to match the app’s design and loaded lazily with cell reuse so the feed stays smooth.',
+      'Worked on video playback with JW Player (built on AVFoundation) in the DN apps: playback controls, picture in picture, background audio and playback event tracking.',
       'Six months on the dn.no front page in TypeScript, Vue.js and Node, alongside the iOS work.',
     ],
     apps: [],
