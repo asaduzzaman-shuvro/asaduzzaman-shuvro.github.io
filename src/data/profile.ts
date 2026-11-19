@@ -175,6 +175,44 @@ export const statements = [
   },
 ] as const;
 
+// Engineering highlights for the printable /portfolio page (the PDF some application forms ask
+// for as an extra document). Each restates work already in the experience bullets below, by
+// theme instead of by job; add nothing here that the bullets do not say.
+export const portfolioHighlights = [
+  {
+    title: 'Web content in native screens',
+    text: 'Article content renders in WKWebView inside native screens. I built and maintain the two-way bridge behind it: web content posts navigation, sign-in, paywall and sharing events to native code, native sends data back, and one shared contract holds across all eight apps.',
+  },
+  {
+    title: 'Shared iOS libraries',
+    text: 'Four internal libraries ship in all eight apps, each a Swift package with its own tests. I designed three of them (authentication, app utilities and analytics) and made their architectural decisions, and I contributed to the fourth, rendering. The analytics package ships with an API reference and an integration guide. I have also built XCFrameworks and both dynamic and static frameworks.',
+  },
+  {
+    title: 'Advertising',
+    text: 'I integrated Google Ad Manager into all eight apps with the Google Mobile Ads SDK: banner ads, video ads, full-screen interstitials, and native ads in the feed, built as native views to match the app’s design and loaded lazily so the feed stays smooth.',
+  },
+  {
+    title: 'Event and impression tracking',
+    text: 'The analytics library is the apps’ in-house tracking library, which I designed and built. It records screen views, user actions, and content and ad impressions, queues events, sends them in batches and retries on a poor connection.',
+  },
+  {
+    title: 'Video playback',
+    text: 'Video in the DN apps plays through JW Player, which is built on AVFoundation. I worked on playback controls, picture in picture, background audio and playback event tracking.',
+  },
+  {
+    title: 'Server-driven UI',
+    text: 'The server defines screen composition, content and actions; the apps render from a shared component library with a fallback for unknown types, so editors change layouts without an App Store release.',
+  },
+  {
+    title: 'Performance and stability',
+    text: 'I profile and fix memory leaks, main-thread hangs and scroll hitches with Instruments and the Memory Graph Debugger. Out-of-memory crashes are down to almost zero, and the DN app holds a 99.3% crash-free rate.',
+  },
+  {
+    title: 'Swift 6, testing and delivery',
+    text: 'I migrated the shared networking, feed and auth modules to Swift 6 strict concurrency. Modularization cut release time by 60%. Unit, integration and XCUITest flows run on every pull request in GitHub Actions, and releases go out with Fastlane.',
+  },
+] as const;
+
 // Condensed work history for the Experience section. Years only — keep it scannable.
 export const experience = [
   {

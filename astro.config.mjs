@@ -47,7 +47,7 @@ export default defineConfig({
       // /og/ (share card), /letter/ (cover letter) and /banner/ (LinkedIn banner) are render targets, not pages.
       // /cv/ too while the CV is unpublished (2026-11-09; see profile.cv): it stays in the build
       // because `npm run apply` and `npm run cv` print from it.
-      filter: (page) => ![`${SITE}/og/`, `${SITE}/letter/`, `${SITE}/banner/`, `${SITE}/cv/`].includes(page),
+      filter: (page) => ![`${SITE}/og/`, `${SITE}/letter/`, `${SITE}/portfolio/`, `${SITE}/banner/`, `${SITE}/cv/`].includes(page),
       serialize(item) {
         const lastmod = lastmods.get(item.url);
         return lastmod ? { ...item, lastmod: lastmod.toISOString() } : item;

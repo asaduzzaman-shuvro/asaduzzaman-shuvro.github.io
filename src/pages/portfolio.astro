@@ -1,0 +1,281 @@
+---
+// Printable portfolio, for application forms that ask for one as an extra document:
+// `PORTFOLIO=1 npm run apply -- <dir>` (scripts/render-application.sh) prints it next to the CV
+// and the letter. Never deployed: without PORTFOLIO=1 the page returns an empty 204, so plain
+// builds have no dist/portfolio/ (same gate as /letter), and it is filtered from the sitemap.
+// Everything on it comes from profile.ts and the projects collection; the header reads the same
+// cv.local.json values as the CV and the letter so the three documents agree.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/paper.css';
+import { profile, shippedApps, numbers, portfolioHighlights } from '../data/profile';
+import { sortProjects } from '../data/projects';
+import { loadCvInput, cvHeadline, locationLine } from '../data/cv';
+
+// process.env, not import.meta.env: only PUBLIC_* shell vars reach import.meta.env.
+if (!process.env.PORTFOLIO) return new Response(null, { status: 204 });
+
+const cv = loadCvInput();
+const site = Astro.site!;
+const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/apps/*.png', { eager: true });
+const iconFor = (slug: string) => icons[`../assets/apps/${slug}.png`]?.default;
+
+const projects = sortProjects(
+  await getCollection('projects', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+);
+// The case studies are written in the site's voice, which uses em dashes; a printed application
+// document does not (scripts/check-cv.sh fails a CV on them), so they become colons here.
+const plain = (text: string) => text.replace(/\s[—–]\s/g, ': ');
+const projectLink = (links: { github?: string; appstore?: string; live?: string }) =>
+  links.appstore ?? links.live ?? links.github;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{profile.name} - Portfolio</title>
+  </head>
+  <body>
+    <nav class="toolbar" aria-label="Portfolio actions">
+      <a href="/">← Back to site</a>
+      <a href="/cv/">CV</a>
+    </nav>
+
+    <main class="page">
+      <header class="head">
+        <h1>{profile.name}</h1>
+        <p class="role">{cvHeadline(cv)} · Portfolio</p>
+        <ul class="contacts">
+          <li>{locationLine(cv)}</li>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.linkedin}>{strip(profile.linkedin)}</a></li>
+          {!cv.hideSite && <li><a href={site.href}>{strip(site.href)}</a></li>}
+        </ul>
+      </header>
+
+      <section>
+        <h2>On the App Store</h2>
+        <p class="lede">
+          Eight news apps for {profile.client}, built and run by the iOS team I lead as a consultant via {profile.company}.
+          Each name links to its App Store page.
+        </p>
+        <ul class="apps">
+          {
+            shippedApps.map((app) => {
+              const icon = iconFor(app.slug);
+              return (
+                <li>
+                  {icon && <Image src={icon} alt="" width={88} height={88} class="icon" />}
+                  <div>
+                    <a class="app-name" href={app.appStore}>{app.name}</a>
+                    <p class="app-blurb">{app.blurb}</p>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <ul class="numbers">
+          {
+            numbers.map((n) => (
+              <li>
+                <strong>{n.value}</strong>
+                <span>{n.label}</span>
+                <small>{n.note}</small>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2>Engineering highlights · {profile.client} apps</h2>
+        <ul class="highlights">
+          {
+            portfolioHighlights.map((h) => (
+              <li>
+                <h3>{h.title}</h3>
+                <p>{h.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="cases-section">
+        <h2>Case studies</h2>
+        <ul class="cases">
+          {
+            projects.map((p) => {
+              const href = projectLink(p.data.links);
+              return (
+                <li>
+                  <div class="case-head">
+                    <h3>{p.data.title}</h3>
+                    {href && <a href={href}>{strip(href)}</a>}
+                  </div>
+                  <p class="case-meta">
+                    {p.data.type === 'professional' ? 'Professional' : 'Open source'} · {p.data.role}
+                    {p.data.teamSize && ` · ${p.data.teamSize}`}
+                  </p>
+                  <p>{plain(p.data.summary)}</p>
+                  <ul class="outcomes">
+                    {p.data.outcomes.map((o) => <li>{plain(o)}</li>)}
+                  </ul>
+                  <p class="tech">{p.data.tech.join(' · ')}</p>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  h3 {
+    margin: 0;
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .lede {
+    color: var(--muted);
+    font-size: 9.5pt;
+  }
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px 12px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .apps li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    break-inside: avoid;
+  }
+  .icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    flex: none;
+  }
+  .app-name {
+    font-weight: 700;
+    font-size: 9.5pt;
+  }
+  .app-blurb {
+    color: var(--muted);
+    font-size: 7.8pt;
+    line-height: 1.25;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 12px 0 0;
+    padding: 8px 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .numbers li {
+    display: flex;
+    flex-direction: column;
+  }
+  .numbers strong {
+    font-family: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, sans-serif;
+    font-size: 16pt;
+    line-height: 1.1;
+  }
+  .numbers span {
+    font-size: 8.5pt;
+  }
+  .numbers small {
+    color: var(--muted);
+    font-size: 7.8pt;
+  }
+  .highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .highlights li,
+  .cases > li {
+    break-inside: avoid;
+  }
+  .highlights p {
+    margin-top: 2px;
+    font-size: 9.3pt;
+  }
+  .cases-section {
+    break-before: page;
+  }
+  .cases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cases > li {
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .cases > li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .case-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .case-head a {
+    color: var(--muted);
+    font-size: 8.5pt;
+    white-space: nowrap;
+  }
+  .case-meta,
+  .tech {
+    color: var(--muted);
+    font-size: 8.5pt;
+  }
+  .case-meta {
+    margin-bottom: 3px;
+  }
+  .outcomes {
+    margin: 4px 0;
+    padding-left: 16px;
+    font-size: 9.3pt;
+  }
+  .tech {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+    font-size: 7.8pt;
+  }
+  @media (max-width: 640px) {
+    .apps,
+    .numbers {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .highlights {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
