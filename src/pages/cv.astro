@@ -28,7 +28,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
 const contacts = [
   { label: profile.email, href: `mailto:${profile.email}` },
   { label: strip(profile.linkedin), href: profile.linkedin },
-  { label: strip(site.href), href: site.href },
+  ...(cv.hideSite ? [] : [{ label: strip(site.href), href: site.href }]),
 ];
 const projectLink = (links: { github?: string; appstore?: string; live?: string }) =>
   links.appstore ?? links.live ?? links.github;

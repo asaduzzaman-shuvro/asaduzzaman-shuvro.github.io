@@ -62,6 +62,11 @@ export interface CvInput {
   skills?: CvSkillRow[];
   /** How many Selected work items to print; 0 hides the section. Unset: 4, the two-page norm. */
   projectCount?: number;
+  /**
+   * Leave the site address out of the header, for an application whose CV says things the
+   * public site does not (yet). Unset: the site is printed, as on the public CV.
+   */
+  hideSite?: boolean;
 }
 
 export const cvDefaults: CvInput = {

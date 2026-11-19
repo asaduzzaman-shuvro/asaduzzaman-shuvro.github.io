@@ -71,7 +71,7 @@ const paragraphs = letter.body ?? [
           <li>{locationLine(cv)}</li>
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><a href={profile.linkedin}>{strip(profile.linkedin)}</a></li>
-          <li><a href={site.href}>{strip(site.href)}</a></li>
+          {!cv.hideSite && <li><a href={site.href}>{strip(site.href)}</a></li>}
         </ul>
       </header>
 
