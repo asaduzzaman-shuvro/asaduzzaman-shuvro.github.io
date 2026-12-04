@@ -14,29 +14,29 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
 <Base title={`Blog — ${profile.name}`} description="Notes on mobile, backend, and engineering leadership.">
   <Header />
   <main class="mx-auto max-w-3xl px-5 pt-28 pb-20">
-    <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Writing</h1>
-    <p class="mt-3 text-lg text-slate-600 dark:text-slate-300">Notes on what I'm building and learning.</p>
+    <h1 class="display text-4xl text-fg sm:text-6xl">Writing</h1>
+    <p class="mt-6 text-lg leading-relaxed text-muted">Notes on what I'm building and learning.</p>
 
     {
       posts.length === 0 ? (
-        <p class="mt-12 text-slate-500 dark:text-slate-400">No posts yet — check back soon.</p>
+        <p class="mt-12 text-faint">No posts yet — check back soon.</p>
       ) : (
-        <ul class="mt-12 divide-y divide-slate-200 dark:divide-slate-800">
+        <ul class="mt-12 divide-y divide-line border-y border-line">
           {posts.map((post) => (
             <li>
               <a href={`/blog/${post.id}/`} class="group flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:gap-6">
-                <time datetime={post.data.pubDate.toISOString()} class="shrink-0 font-mono text-xs text-slate-400 sm:w-28">
+                <time datetime={post.data.pubDate.toISOString()} class="shrink-0 font-mono text-xs text-faint sm:w-28">
                   {fmt(post.data.pubDate)}
                 </time>
                 <div>
-                  <h2 class="text-lg font-semibold text-slate-900 transition-colors group-hover:text-accent-600 dark:text-white dark:group-hover:text-accent-400">
+                  <h2 class="display text-xl text-fg transition-colors group-hover:text-accent-600 sm:text-2xl">
                     {post.data.title}
                   </h2>
-                  <p class="mt-1 text-slate-600 dark:text-slate-300">{post.data.description}</p>
+                  <p class="mt-2 text-sm text-muted">{post.data.description}</p>
                   {post.data.tags.length > 0 && (
                     <ul class="mt-2 flex flex-wrap gap-2">
                       {post.data.tags.map((t) => (
-                        <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <li class="border border-line px-2 py-1 font-mono text-xs text-faint">
                           #{t}
                         </li>
                       ))}

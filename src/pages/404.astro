@@ -9,21 +9,21 @@ import { profile } from '../data/profile';
 <Base title={`Page not found — ${profile.name}`} description="This page doesn't exist." noindex>
   <Header />
   <main class="mx-auto max-w-3xl px-5 pt-40 pb-32">
-    <p class="mono-label mb-4">// 404</p>
-    <h1 class="display text-5xl text-fg sm:text-7xl">Nothing here<span class="text-lime">.</span></h1>
+    <p class="kicker mb-4">404</p>
+    <h1 class="display text-5xl text-fg sm:text-7xl">Nothing here<span class="text-accent-600">.</span></h1>
     <p class="mt-6 text-lg text-muted">The page you were looking for moved or never existed.</p>
     <div class="mt-10 flex flex-wrap gap-4">
       <a
         href="/"
-        class="inline-flex items-center gap-2 border border-lime bg-lime px-6 py-3 font-mono text-sm font-semibold tracking-wide text-black uppercase"
+        class="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-semibold text-base transition-transform hover:-translate-y-0.5 active:translate-y-0 active:opacity-80"
       >
-        <span aria-hidden="true">▸</span> Home
+        Home <span aria-hidden="true">→</span>
       </a>
       <a
         href="/blog/"
-        class="inline-flex items-center gap-2 border border-line-strong px-6 py-3 font-mono text-sm font-semibold tracking-wide text-fg uppercase transition-colors hover:border-lime hover:text-lime"
+        class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent-600 hover:text-accent-600 active:opacity-80"
       >
-        <span aria-hidden="true">▸</span> Writing
+        Writing <span aria-hidden="true">→</span>
       </a>
     </div>
   </main>
