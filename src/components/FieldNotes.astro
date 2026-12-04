@@ -14,12 +14,12 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
       <div class="mx-auto max-w-6xl px-5">
         <div class="reveal flex items-end justify-between">
           <div>
-            <p class="mono-label mb-4">// field notes</p>
+            <p class="kicker mb-4">Field notes</p>
             <h2 class="display text-4xl text-fg sm:text-6xl">Writing</h2>
           </div>
           <a
             href="/blog/"
-            class="hidden shrink-0 font-mono text-xs tracking-wider text-faint uppercase transition-colors hover:text-lime sm:block"
+            class="hidden min-h-11 shrink-0 items-center text-sm font-medium text-muted transition-colors hover:text-accent-600 sm:inline-flex"
           >
             All posts →
           </a>
@@ -39,7 +39,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
                   {fmt(post.data.pubDate)}
                 </time>
                 <div>
-                  <h3 class="display text-xl text-fg transition-colors group-hover:text-lime sm:text-2xl">
+                  <h3 class="display text-xl text-fg transition-colors group-hover:text-accent-600 sm:text-2xl">
                     {post.data.title}
                   </h3>
                   <p class="mt-2 text-sm text-muted">{post.data.description}</p>
@@ -58,7 +58,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
 
         <a
           href="/blog/"
-          class="reveal mt-6 inline-block font-mono text-xs tracking-wider text-faint uppercase transition-colors hover:text-lime sm:hidden"
+          class="reveal mt-6 inline-flex min-h-11 items-center text-sm font-medium text-muted transition-colors hover:text-accent-600 sm:hidden"
         >
           All posts →
         </a>

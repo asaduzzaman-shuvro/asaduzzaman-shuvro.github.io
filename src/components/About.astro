@@ -7,7 +7,7 @@ import portrait from '../assets/portrait.jpg';
 <section id="about" class="scroll-mt-14 border-b border-line py-24">
   <div class="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1fr_1.5fr] md:items-start">
     <div class="reveal">
-      <p class="mono-label mb-4">// about</p>
+      <p class="kicker mb-4">About</p>
       <div class="relative aspect-square w-full max-w-sm border border-line bg-panel">
         <Image
           src={portrait}
@@ -30,19 +30,19 @@ import portrait from '../assets/portrait.jpg';
 
       <dl class="mt-8 grid grid-cols-2 gap-px border border-line bg-line">
         <div class="bg-base px-4 py-3">
-          <dt class="mono-label mb-1">role</dt>
+          <dt class="kicker mb-1">Role</dt>
           <dd class="font-mono text-sm text-fg">{profile.role}</dd>
         </div>
         <div class="bg-base px-4 py-3">
-          <dt class="mono-label mb-1">consulting for</dt>
+          <dt class="kicker mb-1">Consulting for</dt>
           <dd class="font-mono text-sm text-fg">{profile.client}</dd>
         </div>
         <div class="bg-base px-4 py-3">
-          <dt class="mono-label mb-1">based</dt>
+          <dt class="kicker mb-1">Based</dt>
           <dd class="font-mono text-sm text-fg">Dhaka → relocating to Europe</dd>
         </div>
         <div class="bg-base px-4 py-3">
-          <dt class="mono-label mb-1">education</dt>
+          <dt class="kicker mb-1">Education</dt>
           <dd class="font-mono text-sm text-fg">B.Sc. CSE · DUET</dd>
         </div>
       </dl>
@@ -51,9 +51,9 @@ import portrait from '../assets/portrait.jpg';
         <a
           href={profile.cv}
           download
-          class="mt-8 inline-flex items-center gap-2 border border-line-strong px-5 py-3 font-mono text-xs tracking-wider text-fg uppercase transition-colors hover:border-lime hover:text-lime"
+          class="mt-8 inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent-600 hover:text-accent-600 active:opacity-80"
         >
-          <span aria-hidden="true">▸</span> Download CV
+          Download CV <span aria-hidden="true">↓</span>
         </a>
       )}
     </div>

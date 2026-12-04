@@ -10,21 +10,20 @@ const projects = sortProjects(await getCollection('projects', ({ data }) => impo
   <div class="mx-auto max-w-6xl px-5">
     <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="mono-label mb-4">// selected work</p>
-        <h2 class="display text-4xl text-fg sm:text-6xl">Things I've shipped</h2>
+        <p class="kicker mb-4">Selected work</p>
+        <h2 class="display text-4xl text-fg sm:text-6xl">Things I’ve shipped</h2>
       </div>
       <p class="max-w-xs text-sm text-muted">
-        Products I've led and built — case studies alongside open source.
+        Products I’ve led and built — case studies alongside open source.
       </p>
     </div>
 
 
-    <p class="reveal mono-label mt-16">// case studies</p>
+    <p class="reveal kicker mt-16">Case studies</p>
     <div class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2">
       {
         projects.map((p, i) => (
           <ProjectCard
-            index={i + 1}
             title={p.data.title}
             summary={p.data.summary}
             type={p.data.type}

@@ -1,8 +1,8 @@
 ---
 import { leadership, statements } from '../data/profile';
 
-// The leadership skill group lives in `statements` (the CV's Skills rows read it); shown here
-// instead of in "What I do".
+// The leadership skill group lives in `statements` (the CV's Skills rows read it); shown here,
+// and filtered out of "What I do".
 const skills = statements.find((s) => s.area === 'Leadership')?.skills ?? [];
 ---
 
@@ -10,7 +10,7 @@ const skills = statements.find((s) => s.area === 'Leadership')?.skills ?? [];
   <div class="mx-auto max-w-6xl px-5">
     <div class="reveal grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
       <div>
-        <p class="kicker mb-4"><span class="folio mr-2 text-[1rem] normal-case">02</span>Leading</p>
+        <p class="kicker mb-4">Leading</p>
         <h2 class="display text-4xl text-fg sm:text-6xl">A team <em>around</em> the apps.</h2>
       </div>
       <p class="self-end text-lg leading-relaxed text-muted sm:text-xl">{leadership.scope}</p>

@@ -16,13 +16,13 @@ const monogram = (name: string) =>
 ---
 
 <section aria-labelledby="apps-title" class="border-y border-line bg-panel">
-  <div class="mx-auto max-w-6xl px-5 py-12">
+  <div class="mx-auto max-w-6xl px-5 pt-8 pb-12">
     <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
       <h2 id="apps-title" class="kicker">On the App Store</h2>
       <p class="text-sm text-muted">DN Media Group’s news apps, built and run by the iOS team I lead.</p>
     </div>
 
-    <ul class="mt-8 grid grid-cols-4 gap-x-4 gap-y-8 sm:grid-cols-8">
+    <ul class="mt-6 grid grid-cols-4 gap-x-4 gap-y-8 sm:grid-cols-8">
       {
         shippedApps.map((app) => {
           const icon = iconFor(app.slug);

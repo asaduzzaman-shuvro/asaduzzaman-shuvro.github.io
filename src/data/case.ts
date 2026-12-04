@@ -1,4 +1,4 @@
-// Brand names with a fixed case. Uppercase headings (`.display`, `.mono-label`) would turn
+// Brand names with a fixed case. Uppercase headings (`.display`, `.kicker`) would turn
 // "iOS" into "IOS", so components render these words in a `normal-case` span.
 const FIXED_CASE = /\b(iOS|iPadOS|macOS|watchOS|tvOS|visionOS|iPhone|iPad)\b/;
 
