@@ -67,6 +67,18 @@ body {
   color: var(--color-fg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* At large text sizes a long word (an app name, a tech chip) breaks instead of widening the
+     page. It only breaks a word that cannot fit, so normal sizes are unaffected. */
+  overflow-wrap: anywhere;
+}
+
+/* Keyboard focus, everywhere. In the base layer so a component's own focus-visible: utilities
+   (colour, offset) still win, while one that sets no focus style still gets a visible ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent-600);
+    outline-offset: 2px;
+  }
 }
 
 ::selection {
@@ -100,24 +112,57 @@ body {
   color: var(--color-faint);
 }
 
-/* Section number, set like a magazine folio ("01"). */
-.folio {
+/* Long-form text (case studies, posts): the typography plugin on the site's own tokens, so it
+   follows `.dark` without `prose-invert` and never falls back to the plugin's slate greys.
+   Code blocks keep their syntax-highlighting colours, which Shiki sets inline. */
+.prose {
+  --tw-prose-body: var(--color-muted);
+  --tw-prose-headings: var(--color-fg);
+  --tw-prose-lead: var(--color-muted);
+  --tw-prose-links: var(--color-accent-600);
+  --tw-prose-bold: var(--color-fg);
+  --tw-prose-counters: var(--color-faint);
+  --tw-prose-bullets: var(--color-faint);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-fg);
+  --tw-prose-quote-borders: var(--color-line-strong);
+  --tw-prose-captions: var(--color-faint);
+  --tw-prose-code: var(--color-fg);
+  --tw-prose-kbd: var(--color-fg);
+  --tw-prose-th-borders: var(--color-line-strong);
+  --tw-prose-td-borders: var(--color-line);
+}
+.prose :where(h1, h2, h3, h4) {
   font-family: var(--font-display);
-  font-style: italic;
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--color-accent-600);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+
+/* Increase Contrast (macOS/iOS accessibility setting): faint text steps up to muted, and
+   hairlines reach 3:1 against base and panel (light 3.22 / 3.54, dark 3.83 / 3.54).
+   `html:not(.dark)` / `html.dark` outrank the `.dark` block above. */
+@media (prefers-contrast: more) {
+  html:not(.dark) {
+    --color-faint: var(--color-muted);
+    --color-line: #8f8676;
+  }
+  html.dark {
+    --color-faint: var(--color-muted);
+    --color-line: #77705f;
+  }
 }
 
 /* --- Scroll reveal (progressive enhancement) ---------------------------- */
-.reveal {
+/* Hidden only when JS runs (`js` is set in Base.astro's head script), so the page still reads
+   with scripts off, in reader views and in link previews. */
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
     opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -134,7 +179,7 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
