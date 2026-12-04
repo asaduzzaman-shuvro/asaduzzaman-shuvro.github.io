@@ -12,7 +12,7 @@ and deployed to GitHub Pages.
 
 ```sh
 npm run dev      # dev server at http://localhost:4321
-npm run build    # static build to ./dist (also runs content sync + type gen)
+npm run build    # static build to ./dist (prebuild: scripts/check-classes.sh; also content sync + type gen)
 npm run preview  # serve the built ./dist locally
 npm run cv       # render /cv → public/cv.pdf and /og → public/og.png (headless Chrome; deploy runs it)
 npm run og       # same script as `cv` — both assets come from one build
@@ -68,14 +68,26 @@ There is no test suite. The quality gate is the production build plus Lighthouse
 
 - **Dark mode** is class-based (`.dark` on `<html>`), set before paint by an inline script
   in `Base.astro` reading `localStorage.theme` (falls back to `prefers-color-scheme`).
+  `localStorage.theme` is an override only: picking the system's own appearance clears it,
+  and with nothing stored the page follows a system change live. `@media (prefers-contrast:
+  more)` in `global.css` answers Increase Contrast (faint → muted, 3:1 hairlines).
   Tailwind's dark variant is wired via `@custom-variant dark` in `src/styles/global.css`,
   not a config file (Tailwind v4 is CSS-first — theme tokens live in the `@theme` block in
   that file, there is no `tailwind.config.js`).
-- **Animations** use the `.reveal` class (hidden until scrolled into view). Anything inside
+- **Animations** use the `.reveal` class (hidden until scrolled into view, and only when JS
+  runs: the head script sets `js` on `<html>` and the CSS hides `.js .reveal`, so the page
+  reads with scripts off). Anything inside
   `@media (prefers-reduced-motion: reduce)` in `global.css` disables them — respect that
   when adding motion.
 - **Accent color** is exposed as `--color-accent-*` theme tokens; use `text-accent-600`,
   `bg-accent-500`, etc., rather than raw hex.
+- **Colours come only from the `@theme` tokens** (`fg`, `muted`, `faint`, `line`, `line-strong`,
+  `panel`, `base`, `accent-400/500/600`, `on-accent`). They swap under `.dark` on their own, so
+  no `dark:` colour pairs. Tailwind emits nothing for an unknown colour, and the class fails
+  silently. `scripts/check-classes.sh` runs as `prebuild` and fails the build on the old
+  theme's `lime`, `mono-label`, stock `slate-*` and `accent-50/700`. Small uppercase labels use
+  `.kicker`; it is unlayered CSS, so a colour utility beside it does not override it.
+  Long-form text uses plain `prose`; `global.css` maps the typography plugin onto the tokens.
 - **`text-base` is a color, not a size.** The `--color-base` token makes `text-base` paint
   text in the page background (invisible). Use `text-[1rem]` for 16px type.
 - **Internal links end in `/`** (`/blog/`, `/projects/x/`). `trailingSlash: 'always'` in

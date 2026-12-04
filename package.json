@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "bash scripts/check-classes.sh",
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "bash scripts/deploy.sh",
