@@ -51,13 +51,25 @@ const ogImage = new URL(image, Astro.site);
           root.classList.toggle('dark', dark);
           if (meta) meta.setAttribute('content', dark ? '#12110f' : '#f6f2ea');
         };
-        let stored = null;
-        try { stored = localStorage.getItem('theme'); } catch {}
-        apply(stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+        // `js` lets the CSS hide .reveal blocks only when this script can reveal them again.
+        root.classList.add('js');
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const stored = () => {
+          try { return localStorage.getItem('theme'); } catch { return null; }
+        };
+        apply(stored() ? stored() === 'dark' : system.matches);
+        // Choosing the system's own appearance clears the override, so the site follows the OS again.
         window.setTheme = (dark) => {
           apply(dark);
-          try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+          try {
+            if (dark === system.matches) localStorage.removeItem('theme');
+            else localStorage.setItem('theme', dark ? 'dark' : 'light');
+          } catch {}
         };
+        // Follow a system change (e.g. Auto at sunset) while the page is open, unless overridden.
+        system.addEventListener('change', (e) => {
+          if (!stored()) apply(e.matches);
+        });
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
