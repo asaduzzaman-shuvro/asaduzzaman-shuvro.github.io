@@ -39,11 +39,6 @@ const pitch = splitFixedCase(profile.pitch);
   <body class="bg-base text-fg">
     <main class="relative flex h-[396px] w-[1584px] flex-col justify-between overflow-hidden py-[44px] pr-[72px] pl-[560px]">
       <div class="grid-lines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
-      <div
-        class="pointer-events-none absolute -top-40 -right-40 h-[30rem] w-[30rem] rounded-full bg-lime/10 blur-[120px]"
-        aria-hidden="true"
-      >
-      </div>
 
       <p class="relative flex items-center gap-3 font-mono text-[20px] tracking-[0.18em] text-muted uppercase">
         {profile.role} · {label.map((part, k) => (k % 2 ? <span class="normal-case">{part}</span> : part))}

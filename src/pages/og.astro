@@ -32,11 +32,6 @@ const host = Astro.site!.host;
   <body class="bg-base text-fg">
     <main class="relative flex h-[630px] w-[1200px] flex-col justify-between overflow-hidden p-[72px]">
       <div class="grid-lines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
-      <div
-        class="pointer-events-none absolute -top-48 -left-48 h-[38rem] w-[38rem] rounded-full bg-lime/10 blur-[120px]"
-        aria-hidden="true"
-      >
-      </div>
 
       <p class="relative flex items-center gap-3 font-mono text-xl tracking-[0.18em] text-muted uppercase">
         {profile.role} · {splitFixedCase(profile.tagline).map((part, k) => (k % 2 ? <span class="normal-case">{part}</span> : part))}
