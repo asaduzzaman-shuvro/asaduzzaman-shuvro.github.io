@@ -27,3 +27,10 @@ npm-debug.log*
 
 # macOS
 .DS_Store
+
+# Third-party skill, kept local (installed from dickwu/apple-design-skill, MIT); its installer's lock file
+.claude/skills/apple-design/
+skills-lock.json
+
+# JetBrains IDE
+.idea/
