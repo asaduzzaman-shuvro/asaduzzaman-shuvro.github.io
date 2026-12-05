@@ -19,6 +19,8 @@ npm run og       # same script as `cv` — both assets come from one build
 npm run apply    # render the application pair, /cv + /letter, to ~/Downloads (never into public/; see below)
 npm run letter   # same script as `apply`
 PORTFOLIO=1 npm run apply -- <dir>   # the pair plus /portfolio → "… - Portfolio.pdf" (never into public/)
+npm run zip      # build and package dist/ for cPanel → dist/<domain>-site.zip
+npm run publish:cpanel   # upload that zip to the live site over the cPanel API, then check it (the `devops` skill runs both)
 npm run banner   # render /banner → ~/Downloads/linkedin-banner.png (1584×396 LinkedIn banner; never into public/)
 ```
 
@@ -110,13 +112,34 @@ Live at https://asaduzzaman.xyz, **served from cPanel** (Hostever: nameservers
 `dns1`–`dns4.hostever.com`, `A` → the cPanel server). GitHub Pages
 (`asaduzzaman-shuvro.github.io`) is a secondary copy that 301s to the custom domain.
 
-**Publishing to cPanel (the live site):** `npm run zip` (`scripts/cpanel-zip.sh`) re-renders
-the CV + share card, builds, adds an `.htaccess` (404 page; 301 `www`/`http` →
-`https://<domain>`), and zips `dist/` without the Pages-only `CNAME`/`.nojekyll` to
-`dist/<domain>-site.zip` (or `npm run zip -- <path>`). The next build wipes `dist/`, so the
-zip never reaches a Pages deploy. Upload it to `public_html` in
-File Manager and Extract, overwriting. DNS is edited in cPanel's Zone Editor, which holds the
-Google Search Console `TXT` verification record (keep it) and the SPF `TXT` record.
+**Publishing to cPanel (the live site): the `devops` skill** (`.claude/skills/devops/`, run
+`/devops`). It builds once with `npm run zip`, asks, uploads with `npm run publish:cpanel`, checks
+the live site, and then asks again before refreshing the Pages copy.
+
+- `npm run zip` (`scripts/cpanel-zip.sh`) re-renders the CV + share card, builds, adds an
+  `.htaccess` (404 page; 301 `www`/`http` → `https://<domain>`), and zips `dist/` without the
+  Pages-only `CNAME`/`.nojekyll` to `dist/<domain>-site.zip` (or `npm run zip -- <path>`). The
+  next build wipes `dist/`, so the zip never reaches a Pages deploy.
+- `npm run publish:cpanel` (`scripts/cpanel-upload.sh`) never builds: it uploads the files in that
+  zip through the cPanel API (`Fileman/upload_files` on port 2083, one request per directory;
+  SSH is closed on the host), assets first and `.htaccess` last, then checks the live site.
+  `-- --dry-run`, `--check`, `--probe` and `--verify` are its other modes.
+- The API token is in the **macOS Keychain**, service `portfolio-cpanel`, with the cPanel
+  username as the account. It is never in a file here (the repo is public) and never pasted into
+  a chat. `CPANEL_HOST` and `CPANEL_DIR` override the host (default: the domain) and the folder
+  (default `public_html`).
+- **It overwrites and never deletes.** `public_html` holds things that are not in `dist`
+  (`.well-known`, `cgi-bin`), so there is no mirror step; a page removed from the site stays live
+  until it is deleted by hand in File Manager.
+- The host's firewall (Imunify360) answers some scripted requests with a "One moment, please..."
+  browser check. The script detects it and stops; do not retry around it.
+- **Not yet proven against the server (written 2026-11-19).** Only the dry run has run: no
+  token was stored, and a plain request to port 2083 got the bot check. Until `--check` and
+  `--probe` pass, the working way to publish is still by hand: upload the zip to `public_html` in
+  File Manager and Extract, overwriting. Remove this note once a `/devops` run has verified.
+
+DNS is edited in cPanel's Zone Editor, which holds the Google Search Console `TXT` verification
+record (keep it) and the SPF `TXT` record.
 
 **Custom domain.** `public/CNAME` (`asaduzzaman.xyz`) is the **only** place the domain is
 written: `astro.config.mjs` derives `SITE` from it (and fails the build if it isn't a bare
